@@ -405,7 +405,7 @@ jobs:
     - run: |
         docker run --rm -v "$PWD:/work" -w /work gcc:5.4 sh -ec '
           cat /proc/cpuinfo
-          curl https://sh.rustup.rs -sSf | sh -s -- -y --profile minimal --default-toolchain 1.85.1
+          curl https://sh.rustup.rs -sSf | sh -s -- -y --profile minimal --default-toolchain 1.88.0
           ~/.cargo/bin/cargo test --features prefer_intrinsics
         '
 
