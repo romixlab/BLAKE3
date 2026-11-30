@@ -1122,7 +1122,11 @@ fn test_xof_many_rounds_down() {
 
 /// Use a guard page to test that assembly implementations don't over-read. This is intended to
 /// catch bugs like https://github.com/BLAKE3-team/BLAKE3/issues/598.
-#[cfg(all(feature = "std", any(target_arch = "x86_64", target_arch = "aarch64"), not(miri)))]
+#[cfg(all(
+    feature = "std",
+    any(target_arch = "x86_64", target_arch = "aarch64"),
+    not(miri)
+))]
 mod guard_page {
     use super::*;
     use crate::platform::MAX_SIMD_DEGREE;
