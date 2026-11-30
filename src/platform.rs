@@ -423,7 +423,7 @@ impl Platform {
             if avx2_detected() {
                 all.push(Platform::AVX2);
             }
-            #[cfg(blake3_avx512_ffi)]
+            #[cfg(all(target_arch = "x86_64", any(blake3_avx512_ffi, blake3_avx512_rust)))]
             {
                 if avx512_detected() {
                     all.push(Platform::AVX512);
