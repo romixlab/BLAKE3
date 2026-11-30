@@ -368,11 +368,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         // AVX-512 is x86-64-only. There's no real-world 32-bit x86 CPU that supports
         // it, and our assembly implementation doesn't support 32-bit x86 either way.
         if is_x86_64() {
-            if (is_pure() || should_prefer_intrinsics())
+            if (is_pure()
+                || should_prefer_intrinsics()
+                || support == NoCompiler
+                || support == NoAVX512)
                 && rustc_version_supports_avx512_intrinsics()
             {
-                // The Rust intrinsics implementation doesn't need a C compiler, so this
-                // branch is checked first and doesn't need to consider `support` at all.
+                // The Rust intrinsics implementation doesn't need a C compiler, so it is
+                // also the fallback when the C compiler is missing or lacks AVX-512.
                 build_avx512_rust_intrinsics();
             } else if is_pure() {
                 // "pure" doesn't allow falling back to the C intrinsics below, and the
