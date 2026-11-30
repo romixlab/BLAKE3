@@ -332,8 +332,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         println!("cargo::rustc-check-cfg=cfg({cfg_name}, values(none()))");
     }
 
-    if is_pure() && is_neon() {
-        panic!("It doesn't make sense to enable both \"pure\" and \"neon\".");
+    // On AArch64 the NEON implementation is Rust intrinsics, so "pure" keeps it.
+    // Only the ARMv7 one needs a C compiler.
+    if is_pure() && is_neon() && !is_aarch64() {
+        panic!("It doesn't make sense to enable both \"pure\" and \"neon\" on 32-bit ARM.");
     }
 
     if is_no_neon() && is_neon() {
@@ -363,7 +365,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         panic!("The NEON implementation doesn't support big-endian ARM.")
     }
 
-    let aarch64_neon = !is_no_neon() && !is_pure() && is_aarch64() && is_little_endian();
+    let aarch64_neon = !is_no_neon() && is_aarch64() && is_little_endian();
     let arm_neon = is_arm() && !is_aarch64() && is_neon();
     if aarch64_neon || arm_neon {
         println!("cargo::rustc-cfg=blake3_neon");

@@ -81,7 +81,8 @@ digest = ["dep:digest"]
 # build.rs automatically falls back to a pure Rust build. This feature forces
 # that fallback, for testing purposes. (Note that in CI testing, we set the
 # BLAKE3_CI environment variable, which instructs build.rs to error out rather
-# than doing an automatic fallback.)
+# than doing an automatic fallback.) On AArch64 the NEON implementation is Rust
+# intrinsics, so this feature keeps it.
 pure = []
 
 # As described above, on x86_64 this crate use assembly implementations by
